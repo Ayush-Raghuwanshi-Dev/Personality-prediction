@@ -66,7 +66,7 @@ Python 3.10 or newer is recommended. The saved model artifacts were created with
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install streamlit pandas scikit-learn==1.6.1
+python -m pip install -r requirements.txt
 ```
 
 **Git Bash**
@@ -75,7 +75,7 @@ python -m pip install streamlit pandas scikit-learn==1.6.1
 python -m venv .venv
 source .venv/Scripts/activate
 python -m pip install --upgrade pip
-python -m pip install streamlit pandas scikit-learn==1.6.1
+python -m pip install -r requirements.txt
 ```
 
 ### 3. Launch the app
@@ -88,6 +88,16 @@ python -m streamlit run app.py
 
 Streamlit prints a local URL (usually <http://localhost:8501>) to open in your browser. Using `python -m streamlit` ensures Streamlit runs from the same Python environment where you installed the dependencies.
 
+## Deploy on Streamlit Community Cloud
+
+1. Push the project to a GitHub repository.
+2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io/) with GitHub and select **Create app**.
+3. Choose this repository, the `main` branch, and `app.py` as the app file.
+4. In **Advanced settings**, choose Python 3.10 to match the documented local setup.
+5. Select **Deploy** and check the app logs if the build reports an error.
+
+Community Cloud installs the packages from `requirements.txt`. Later pushes to the selected branch update the deployed app automatically. If a deployment stalls, review the logs and reboot the app from its management menu.
+
 ## Project files
 
 | File | Purpose |
@@ -95,6 +105,7 @@ Streamlit prints a local URL (usually <http://localhost:8501>) to open in your b
 | `app.py` | Streamlit UI and prediction flow |
 | `personality_model.pkl` | Trained logistic-regression classifier |
 | `scaler.pkl` | Feature scaler fitted for the model |
+| `requirements.txt` | App and notebook Python dependencies |
 | `personality_synthetic_dataset.csv` | Synthetic sample data used by the notebook |
 | `logistic_solutions.ipynb` | Data exploration, model training, and evaluation |
 
