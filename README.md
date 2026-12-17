@@ -8,6 +8,10 @@ Explore your social rhythm with a simple, interactive personality prediction app
 ![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?logo=streamlit&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-7CBA72.svg)
 
+## Go live (preview)
+
+[Open the Personality Prediction app](https://personality-prediction-kn3gqxppjwmno5boa54xnp.streamlit.app/)
+
 ## What it does
 
 - Presents 26 self-reflection sliders, grouped into clear sections.
