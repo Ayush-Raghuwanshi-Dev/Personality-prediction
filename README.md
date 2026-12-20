@@ -10,7 +10,7 @@ Explore your social rhythm with a simple, interactive personality prediction app
 
 ## Go live (preview)
 
-[Open the Personality Prediction app](https://personality-prediction-kn3gqxppjwmno5boa54xnp.streamlit.app/)
+[Open the Personality Prediction app](https://personality-prediction-bqf5vcujgrjjymwfp77ybt.streamlit.app/)
 
 ## What it does
 
