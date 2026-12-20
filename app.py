@@ -1,15 +1,14 @@
 from __future__ import annotations
 
-import pickle
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
+
+from personality_predictor import load_model_parameters, predict_personality
 
 
 ROOT = Path(__file__).resolve().parent
-MODEL_PATH = ROOT / "personality_model.pkl"
-SCALER_PATH = ROOT / "scaler.pkl"
+MODEL_PATH = ROOT / "personality_model.json"
 
 CLASS_LABELS = {
     0: "Ambivert",
@@ -313,20 +312,11 @@ with st.form("personality_assessment"):
     )
 
 if submitted:
-    if not MODEL_PATH.is_file() or not SCALER_PATH.is_file():
-        missing = [
-            path.name
-            for path in (MODEL_PATH, SCALER_PATH)
-            if not path.is_file()
-        ]
-        st.error(f"Could not find the model file(s): {', '.join(missing)}.")
+    if not MODEL_PATH.is_file():
+        st.error(f"Could not find the model file: {MODEL_PATH.name}.")
     else:
-        with MODEL_PATH.open("rb") as model_file:
-            model = pickle.load(model_file)
-        with SCALER_PATH.open("rb") as scaler_file:
-            scaler = pickle.load(scaler_file)
-
-        model_features = list(scaler.feature_names_in_)
+        model_parameters = load_model_parameters(MODEL_PATH)
+        model_features = model_parameters["feature_names"]
         missing_answers = [feature for feature in model_features if feature not in answers]
         if missing_answers:
             st.error(
@@ -334,23 +324,18 @@ if submitted:
                 + ", ".join(missing_answers)
             )
         else:
-            input_frame = pd.DataFrame(
-                [[answers[feature] for feature in model_features]],
-                columns=model_features,
+            predicted_class, class_scores = predict_personality(
+                answers,
+                model_parameters,
             )
-            scaled_input = scaler.transform(input_frame)
-            predicted_class = int(model.predict(scaled_input)[0])
             predicted_label = CLASS_LABELS.get(predicted_class)
 
             if predicted_label is None:
                 st.error(f"The model returned an unknown class: {predicted_class}.")
             else:
                 model_scores = {
-                    CLASS_LABELS[int(class_id)]: float(score)
-                    for class_id, score in zip(
-                        model.classes_,
-                        model.predict_proba(scaled_input)[0],
-                    )
+                    CLASS_LABELS[class_id]: score
+                    for class_id, score in class_scores.items()
                 }
                 st.session_state["personality_result"] = {
                     "label": predicted_label,

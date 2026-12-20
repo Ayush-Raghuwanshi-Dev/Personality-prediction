@@ -26,8 +26,8 @@ Explore your social rhythm with a simple, interactive personality prediction app
 ```mermaid
 flowchart LR
     A[Your 26 ratings<br/>0–10] --> B[Build ordered<br/>feature row]
-    B --> C[Saved StandardScaler]
-    C --> D[Saved Logistic Regression]
+    B --> C[Scale with saved parameters]
+    C --> D[Logistic regression scores]
     D --> E[Profile prediction]
     D --> F[Scores for all 3 profiles]
     E --> G[Streamlit result]
@@ -45,11 +45,11 @@ flowchart TD
     D --> E
     E --> F[Train Logistic Regression]
     F --> G[Evaluate on test split]
-    F --> H[personality_model.pkl]
-    D --> I[scaler.pkl]
+    F --> H[Export model and scaler parameters]
+    H --> I[personality_model.json]
 ```
 
-The training notebook excludes `creativity`, `emotional_stability`, and `stress_handling` from the model inputs. The app reads the scaler's saved feature names to preserve the feature order expected by the model.
+The training notebook excludes `creativity`, `emotional_stability`, and `stress_handling` from the model inputs. It exports the scaler and classifier parameters to `personality_model.json`; the app uses those values directly, without installing the machine-learning or plotting libraries used during training.
 
 ## Quick start
 
@@ -60,9 +60,9 @@ git clone https://github.com/Ayush-Raghuwanshi-Dev/Personality-prediction.git
 cd Personality-prediction
 ```
 
-### 2. Create an environment and install dependencies
+### 2. Create an environment and install app dependencies
 
-Python 3.10 or newer is recommended. The saved model artifacts were created with scikit-learn 1.6.1, so use that version when loading them.
+Python 3.10 or newer is recommended. The Streamlit app only needs the dependencies in `requirements.txt`.
 
 **Windows PowerShell**
 
@@ -71,6 +71,12 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
+```
+
+To run the training notebook, install its separate dependencies instead:
+
+```bash
+python -m pip install -r requirements-training.txt
 ```
 
 **Git Bash**
@@ -107,9 +113,10 @@ Community Cloud installs the packages from `requirements.txt`. Later pushes to t
 | File | Purpose |
 | --- | --- |
 | `app.py` | Streamlit UI and prediction flow |
-| `personality_model.pkl` | Trained logistic-regression classifier |
-| `scaler.pkl` | Feature scaler fitted for the model |
-| `requirements.txt` | App and notebook Python dependencies |
+| `personality_model.json` | Compact classifier and scaler parameters used by the app |
+| `personality_predictor.py` | Standard-library scaling and logistic-regression inference |
+| `requirements.txt` | Minimal Streamlit app dependencies |
+| `requirements-training.txt` | Optional notebook and model-training dependencies |
 | `personality_synthetic_dataset.csv` | Synthetic sample data used by the notebook |
 | `logistic_solutions.ipynb` | Data exploration, model training, and evaluation |
 
